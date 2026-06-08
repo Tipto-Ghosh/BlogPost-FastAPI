@@ -1,5 +1,5 @@
 from fastapi import FastAPI, HTTPException
-
+from app.schema import PostCreate, PostResponse
 
 app = FastAPI()
 
@@ -51,5 +51,11 @@ def get_post(id: int):
 
 
 @app.post("/posts")
-def create_post():
-    pass 
+def create_post(post: PostCreate) -> PostResponse:
+    new_post_id = max(text_posts.keys()) + 1
+    new_post = {
+        "title": post.title,
+        "content": post.content,
+    } 
+    text_posts[new_post_id] = new_post 
+    return {}
